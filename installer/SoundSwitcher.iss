@@ -1,4 +1,4 @@
-#define MyAppName "Sound Switcher"
+﻿#define MyAppName "Sound Switcher"
 #ifndef MyAppVersion
   #define MyAppVersion "1.2.0"
 #endif
