@@ -1,0 +1,35 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/">
+        <file alias="icons/app.ico">../assets/icons/app.ico</file>
+        <file alias="icons/app.png">../assets/icons/app.png</file>
+        <file alias="icons/app-512.png">../assets/icons/app-512.png</file>
+        <file alias="icons/svg/close.svg">../assets/icons/svg/close.svg</file>
+        <file alias="icons/svg/minimize.svg">../assets/icons/svg/minimize.svg</file>
+        <file alias="icons/svg/plus.svg">../assets/icons/svg/plus.svg</file>
+        <file alias="icons/svg/chevron-up.svg">../assets/icons/svg/chevron-up.svg</file>
+        <file alias="icons/svg/chevron-down.svg">../assets/icons/svg/chevron-down.svg</file>
+        <file alias="icons/svg/trash.svg">../assets/icons/svg/trash.svg</file>
+        <file alias="icons/svg/folder.svg">../assets/icons/svg/folder.svg</file>
+        <file alias="icons/svg/refresh.svg">../assets/icons/svg/refresh.svg</file>
+        <file alias="icons/svg/refresh-ink.svg">../assets/icons/svg/refresh-ink.svg</file>
+        <file alias="icons/svg/speaker.svg">../assets/icons/svg/speaker.svg</file>
+        <file alias="icons/svg/keyboard.svg">../assets/icons/svg/keyboard.svg</file>
+        <file alias="icons/svg/image.svg">../assets/icons/svg/image.svg</file>
+        <file alias="icons/svg/arrow-right.svg">../assets/icons/svg/arrow-right.svg</file>
+        <file alias="icons/svg/check.svg">../assets/icons/svg/check.svg</file>
+        <file alias="icons/svg/warning.svg">../assets/icons/svg/warning.svg</file>
+        <file alias="icons/svg/reset.svg">../assets/icons/svg/reset.svg</file>
+        <file alias="icons/svg/lock.svg">../assets/icons/svg/lock.svg</file>
+
+        <file alias="qml/Main.qml">../qml/Main.qml</file>
+        <file alias="qml/Theme.js">../qml/Theme.js</file>
+        <file alias="qml/components/Card.qml">../qml/components/Card.qml</file>
+        <file alias="qml/components/IconButton.qml">../qml/components/IconButton.qml</file>
+        <file alias="qml/components/Toggle.qml">../qml/components/Toggle.qml</file>
+        <file alias="qml/components/SettingRow.qml">../qml/components/SettingRow.qml</file>
+        <file alias="qml/components/DeviceRow.qml">../qml/components/DeviceRow.qml</file>
+        <file alias="qml/components/HotkeyField.qml">../qml/components/HotkeyField.qml</file>
+        <file alias="qml/components/AppButton.qml">../qml/components/AppButton.qml</file>
+    </qresource>
+</RCC>
