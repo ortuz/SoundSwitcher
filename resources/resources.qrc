@@ -31,5 +31,7 @@
         <file alias="qml/components/DeviceRow.qml">../qml/components/DeviceRow.qml</file>
         <file alias="qml/components/HotkeyField.qml">../qml/components/HotkeyField.qml</file>
         <file alias="qml/components/AppButton.qml">../qml/components/AppButton.qml</file>
+
+        <file alias="translations/soundswitcher_en.qm">../translations/soundswitcher_en.qm</file>
     </qresource>
 </RCC>

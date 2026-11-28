@@ -16,6 +16,7 @@ struct AppSettings
     QString hotkeyNext = QStringLiteral("Ctrl+Alt+F8");
     QString hotkeyPrevious = QStringLiteral("Ctrl+Alt+F7");
     QString accentColor = QStringLiteral("#43e3a7");
+    QString language = QStringLiteral("system");
     bool initialized = false;
     bool showNotifications = true;
     bool startMinimized = true;

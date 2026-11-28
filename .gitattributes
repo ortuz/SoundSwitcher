@@ -10,5 +10,6 @@
 *.png binary
 *.jpg binary
 *.jpeg binary
+*.qm binary
 *.7z binary
 *.zip binary

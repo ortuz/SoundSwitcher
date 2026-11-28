@@ -60,6 +60,12 @@ AppSettings SettingsStore::load()
         QStringLiteral("hotkeyPrevious"), result.hotkeyPrevious).toString();
     result.accentColor = settings.value(
         QStringLiteral("accentColor"), result.accentColor).toString();
+    result.language = settings.value(QStringLiteral("language"), result.language).toString();
+    if (result.language != QStringLiteral("ru")
+        && result.language != QStringLiteral("en")
+        && result.language != QStringLiteral("system")) {
+        result.language = QStringLiteral("system");
+    }
     result.initialized = settings.value(QStringLiteral("initialized"), false).toBool();
     result.showNotifications = settings.value(QStringLiteral("showNotifications"), true).toBool();
     result.startMinimized = settings.value(QStringLiteral("startMinimized"), true).toBool();
@@ -89,6 +95,7 @@ void SettingsStore::save(const AppSettings &appSettings)
     settings.setValue(QStringLiteral("hotkeyNext"), appSettings.hotkeyNext);
     settings.setValue(QStringLiteral("hotkeyPrevious"), appSettings.hotkeyPrevious);
     settings.setValue(QStringLiteral("accentColor"), appSettings.accentColor);
+    settings.setValue(QStringLiteral("language"), appSettings.language);
     settings.setValue(QStringLiteral("initialized"), appSettings.initialized);
     settings.setValue(QStringLiteral("showNotifications"), appSettings.showNotifications);
     settings.setValue(QStringLiteral("startMinimized"), appSettings.startMinimized);

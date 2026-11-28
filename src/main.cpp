@@ -14,6 +14,7 @@
 #include <QFont>
 #include <QIcon>
 #include <QImage>
+#include <QLocale>
 #include <QMessageBox>
 #include <QMutex>
 #include <QMutexLocker>
@@ -22,6 +23,7 @@
 #include <QQuickWindow>
 #include <QScreen>
 #include <QTimer>
+#include <QTranslator>
 #include <QWindow>
 
 #include <memory>
@@ -103,6 +105,16 @@ void closeLogging()
         delete g_logFile;
         g_logFile = nullptr;
     }
+}
+
+QString effectiveLanguage(const QString &setting)
+{
+    if (setting == QStringLiteral("ru") || setting == QStringLiteral("en"))
+        return setting;
+
+    return QLocale::system().language() == QLocale::Russian
+        ? QStringLiteral("ru")
+        : QStringLiteral("en");
 }
 
 void fitWindowToScreen(QQuickWindow *window)
@@ -188,6 +200,20 @@ int main(int argc, char *argv[])
         }
     }
 
+    const AppSettings startupSettings = SettingsStore::load();
+    const QString startupLanguage = effectiveLanguage(startupSettings.language);
+
+    QTranslator englishTranslator;
+    bool englishTranslatorInstalled = false;
+    if (startupLanguage == QStringLiteral("en")) {
+        if (englishTranslator.load(QStringLiteral(":/translations/soundswitcher_en.qm"))) {
+            app.installTranslator(&englishTranslator);
+            englishTranslatorInstalled = true;
+        } else {
+            qWarning() << "Could not load English translation";
+        }
+    }
+
     AppController controller;
     controller.initialize();
 
@@ -196,6 +222,31 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty(QStringLiteral("app"), &controller);
     engine.rootContext()->setContextProperty(QStringLiteral("appTheme"),
                                              controller.themePalette());
+
+    const auto applyLanguage = [&]() {
+        const QString language = effectiveLanguage(controller.languageSetting());
+        if (englishTranslatorInstalled) {
+            app.removeTranslator(&englishTranslator);
+            englishTranslatorInstalled = false;
+        }
+
+        if (language == QStringLiteral("en")) {
+            if (englishTranslator.load(QStringLiteral(":/translations/soundswitcher_en.qm"))) {
+                app.installTranslator(&englishTranslator);
+                englishTranslatorInstalled = true;
+            } else {
+                qWarning() << "Could not load English translation";
+            }
+        }
+
+        engine.retranslate();
+        controller.retranslateUi();
+        qInfo() << "UI language switched to" << language;
+    };
+
+    QObject::connect(&controller, &AppController::languageChangeRequested,
+                     &app, applyLanguage);
+
     engine.load(QUrl(QStringLiteral("qrc:/qml/Main.qml")));
 
     if (engine.rootObjects().isEmpty()) {

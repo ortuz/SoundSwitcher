@@ -3,7 +3,8 @@ param(
     [string]$QtPath = $env:QT_ROOT,
     [ValidateSet("Release", "Debug")]
     [string]$Configuration = "Release",
-    [string]$Version = "1.1.0",
+    [string]$Version = "1.2.0",
+    [string]$Generator = "Visual Studio 17 2022",
     [switch]$SkipBuild,
     [switch]$NoZip,
     [switch]$SkipInstaller
@@ -15,7 +16,7 @@ $buildDir = Join-Path $root "build"
 $distRoot = Join-Path $root "dist"
 
 if (-not $SkipBuild) {
-    & (Join-Path $PSScriptRoot "build.ps1") -QtPath $QtPath -Configuration $Configuration
+    & (Join-Path $PSScriptRoot "build.ps1") -QtPath $QtPath -Configuration $Configuration -Generator $Generator
     if ($LASTEXITCODE -ne 0) {
         throw "Build failed."
     }
@@ -121,6 +122,10 @@ if (-not $hasVcRuntime) {
 $readme = Join-Path $root "README.md"
 if (Test-Path -LiteralPath $readme) {
     Copy-Item -LiteralPath $readme -Destination (Join-Path $packageDir "README.md")
+}
+$readmeEn = Join-Path $root "README.en.md"
+if (Test-Path -LiteralPath $readmeEn) {
+    Copy-Item -LiteralPath $readmeEn -Destination (Join-Path $packageDir "README.en.md")
 }
 $docs = Join-Path $root "docs"
 if (Test-Path -LiteralPath $docs) {

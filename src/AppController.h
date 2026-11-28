@@ -43,6 +43,7 @@ class AppController final : public QObject
                    NOTIFY settingsChanged)
     Q_PROPERTY(bool autostartEnabled READ autostartEnabled WRITE setAutostartEnabled
                    NOTIFY settingsChanged)
+    Q_PROPERTY(QString languageSetting READ languageSetting NOTIFY languageChanged)
 
     Q_PROPERTY(QString hotkeyNextText READ hotkeyNextText NOTIFY hotkeysChanged)
     Q_PROPERTY(QString hotkeyPreviousText READ hotkeyPreviousText NOTIFY hotkeysChanged)
@@ -84,6 +85,9 @@ public:
     void setSetCommunications(bool enabled);
     bool autostartEnabled() const { return m_settings.autostart; }
     void setAutostartEnabled(bool enabled);
+    QString languageSetting() const { return m_settings.language; }
+    Q_INVOKABLE void setLanguage(const QString &language);
+    void retranslateUi();
 
     QString hotkeyNextText() const;
     QString hotkeyPreviousText() const;
@@ -132,6 +136,8 @@ signals:
     void settingsChanged();
     void hotkeysChanged();
     void trayIconChanged();
+    void languageChanged();
+    void languageChangeRequested();
 
 private:
     void setupTray();

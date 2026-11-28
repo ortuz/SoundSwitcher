@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0
+
+- Added Russian/English UI localization with automatic system-language detection
+  and an in-app language selector (Auto, RU, EN).
+- Added English documentation: `README.en.md`.
+- Switched the GitHub Actions Windows build to Ninja Multi-Config, fixing the
+  Visual Studio generator detection failure on hosted runners.
+- Added MIT licensing information and bundled third-party notices/LGPL text.
+- Updated the installer and portable package to version 1.2.0.
+
 ## 1.1.0
 
 - Added a configurable accent palette with six presets, a custom color popup,

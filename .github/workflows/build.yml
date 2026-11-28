@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     name: Windows x64
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 45
 
     steps:
@@ -39,9 +39,15 @@ jobs:
         with:
           arch: x64
 
-      - name: Install Inno Setup
+      - name: Install build tools
         shell: pwsh
-        run: choco install innosetup --yes --no-progress
+        run: |
+          choco install innosetup --yes --no-progress
+          if (-not (Get-Command ninja -ErrorAction SilentlyContinue)) {
+              choco install ninja --yes --no-progress
+          }
+          ninja --version
+          where.exe cl
 
       - name: Resolve version and paths
         shell: pwsh
@@ -77,7 +83,7 @@ jobs:
 
       - name: Build portable package and installer
         shell: pwsh
-        run: .\scripts\deploy.ps1 -QtPath $env:QT_PATH -Version $env:VERSION
+        run: .\scripts\deploy.ps1 -QtPath $env:QT_PATH -Version $env:VERSION -Generator "Ninja Multi-Config"
 
       - name: Upload CI artifacts
         uses: actions/upload-artifact@v4

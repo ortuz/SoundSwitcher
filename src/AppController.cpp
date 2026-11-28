@@ -936,6 +936,34 @@ void AppController::setAutostartEnabled(bool enabled)
     emit toastRequested(enabled ? tr("Автозапуск включён.") : tr("Автозапуск выключен."), false);
 }
 
+void AppController::setLanguage(const QString &language)
+{
+    QString normalized = language;
+    if (normalized != QStringLiteral("ru")
+        && normalized != QStringLiteral("en")
+        && normalized != QStringLiteral("system")) {
+        normalized = QStringLiteral("system");
+    }
+
+    if (m_settings.language == normalized)
+        return;
+
+    m_settings.language = normalized;
+    saveSettings();
+    emit languageChanged();
+    emit languageChangeRequested();
+}
+
+void AppController::retranslateUi()
+{
+    runRefresh(false);
+    emit settingsChanged();
+    emit hotkeysChanged();
+    emit trayIconChanged();
+    rebuildTrayMenu(true);
+    updateTrayTooltip();
+}
+
 QString AppController::hotkeyDisplay(HotkeyManager::Action action) const
 {
     QString display = m_hotkeys->display(action);

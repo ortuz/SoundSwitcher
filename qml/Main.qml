@@ -912,6 +912,69 @@ Window {
                                             checked: app.setCommunications
                                             onToggled: app.setCommunications = !app.setCommunications
                                         }
+
+                                        Rectangle {
+                                            Layout.fillWidth: true
+                                            Layout.preferredHeight: 1
+                                            Layout.topMargin: 6
+                                            Layout.bottomMargin: 5
+                                            color: Theme.border
+                                        }
+
+                                        RowLayout {
+                                            Layout.fillWidth: true
+                                            Layout.leftMargin: 6
+                                            Layout.rightMargin: 6
+                                            spacing: 8
+
+                                            Text {
+                                                Layout.fillWidth: true
+                                                text: qsTr("Язык")
+                                                color: Theme.text
+                                                font.family: Theme.fontFamily
+                                                font.pixelSize: 12
+                                                font.weight: Font.Medium
+                                            }
+
+                                            Row {
+                                                spacing: 2
+
+                                                Repeater {
+                                                    model: [
+                                                        { value: "system", label: "AUTO" },
+                                                        { value: "ru", label: "RU" },
+                                                        { value: "en", label: "EN" }
+                                                    ]
+
+                                                    Rectangle {
+                                                        id: languageSegment
+                                                        width: 40
+                                                        height: 26
+                                                        radius: 7
+                                                        color: app.languageSetting === modelData.value
+                                                            ? appTheme.accentSoft : "transparent"
+                                                        border.width: app.languageSetting === modelData.value ? 1 : 0
+                                                        border.color: appTheme.accentBorder
+
+                                                        Text {
+                                                            anchors.centerIn: parent
+                                                            text: modelData.label
+                                                            color: app.languageSetting === modelData.value
+                                                                ? appTheme.accentText : Theme.textMuted
+                                                            font.family: Theme.monoFamily
+                                                            font.pixelSize: 9
+                                                            font.weight: Font.DemiBold
+                                                        }
+
+                                                        MouseArea {
+                                                            anchors.fill: parent
+                                                            cursorShape: Qt.PointingHandCursor
+                                                            onClicked: app.setLanguage(modelData.value)
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
                                     }
                                 }
 

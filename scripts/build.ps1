@@ -3,6 +3,7 @@ param(
     [string]$QtPath = $env:QT_ROOT,
     [ValidateSet("Release", "Debug")]
     [string]$Configuration = "Release",
+    [string]$Generator = "Visual Studio 17 2022",
     [switch]$Clean
 )
 
@@ -57,10 +58,20 @@ if ($Clean -and (Test-Path -LiteralPath $buildDir)) {
 $configureArgs = @(
     "-S", $root,
     "-B", $buildDir,
-    "-G", "Visual Studio 17 2022",
-    "-A", "x64",
+    "-G", $Generator,
     "-DCMAKE_PREFIX_PATH:PATH=$QtPath"
 )
+
+if ($Generator -like "Visual Studio *") {
+    $configureArgs += @("-A", "x64")
+} else {
+    if (-not (Get-Command ninja -ErrorAction SilentlyContinue)) {
+        throw "The selected generator requires Ninja. Install Ninja and run the script from an MSVC developer environment."
+    }
+    if (-not (Get-Command cl -ErrorAction SilentlyContinue)) {
+        throw "Ninja requires the MSVC environment. Run this from a Visual Studio Developer PowerShell or let the CI action set it up."
+    }
+}
 
 & cmake @configureArgs
 if ($LASTEXITCODE -ne 0) {

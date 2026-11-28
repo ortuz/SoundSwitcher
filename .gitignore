@@ -1,4 +1,5 @@
 build/
+build-*/
 dist/
 .vs/
 *.user
@@ -15,6 +16,7 @@ after-*.png
 before-*.png
 installer-*.png
 palette-*.png
+lang-*.png
 color-dialog.png
 custom-color-popup.png
 close-crop.png
